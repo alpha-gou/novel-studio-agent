@@ -1,0 +1,47 @@
+{
+  "都市高武": {
+    "customFields": [
+      { "name": "武道境界", "type": "string", "description": "武者等级" },
+      { "name": "功法", "type": "array", "description": "已修炼的功法武技" },
+      { "name": "属性数值", "type": "object", "description": "肉身、真气、精神等数值" },
+      { "name": "所属势力", "type": "string", "description": "所属组织或势力" }
+    ]
+  },
+  "仙侠玄幻": {
+    "customFields": [
+      { "name": "修为境界", "type": "string", "description": "修炼境界" },
+      { "name": "功法", "type": "array", "description": "修炼功法" },
+      { "name": "法宝", "type": "array", "description": "持有法宝" },
+      { "name": "师承", "type": "string", "description": "师门传承" },
+      { "name": "道号", "type": "string", "description": "道号或称号" }
+    ]
+  },
+  "科幻未来": {
+    "customFields": [
+      { "name": "基因等级", "type": "string", "description": "基因改造等级" },
+      { "name": "机甲", "type": "string", "description": "驾驶机甲型号" },
+      { "name": "义体", "type": "array", "description": "植入义体" },
+      { "name": "所属阵营", "type": "string", "description": "所属势力阵营" }
+    ]
+  },
+  "现代都市": {
+    "customFields": [
+      { "name": "职业", "type": "string", "description": "职业身份" },
+      { "name": "公司", "type": "string", "description": "所在公司" },
+      { "name": "职位", "type": "string", "description": "职位级别" }
+    ]
+  },
+  "历史架空": {
+    "customFields": [
+      { "name": "官职", "type": "string", "description": "官职品级" },
+      { "name": "势力", "type": "string", "description": "所属派系" },
+      { "name": "军衔", "type": "string", "description": "军中职位" }
+    ]
+  },
+  "通用": {
+    "customFields": [
+      { "name": "所属势力", "type": "string", "description": "所属组织" },
+      { "name": "特殊能力", "type": "array", "description": "特殊能力或技能" }
+    ]
+  }
+}

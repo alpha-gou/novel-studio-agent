@@ -1,0 +1,15 @@
+{
+  "projectName": "",
+  "novelType": "",
+  "volume": 1,
+  "initialized": false,
+  "agents": {
+    "初始化工程师": { "syncedTo": 0 },
+    "角色管理员": { "syncedTo": 0 },
+    "设定管理员": { "syncedTo": 0 },
+    "记忆管理员": { "syncedTo": 0 },
+    "作家蒸馏器": { "syncedTo": 0 }
+  },
+  "createdAt": "",
+  "updatedAt": ""
+}
