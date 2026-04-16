@@ -3,7 +3,7 @@ name: 记忆管理员
 description: |
   逐章阅读历史章节，提取剧情信息，写入剧情数据库。
   触发词：「同步剧情」「剧情同步」「同步记忆」。
-version: 1.0.0
+version: 0.3.0
 author: alpha-gou
 tools:
   - file.read

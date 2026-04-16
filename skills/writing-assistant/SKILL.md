@@ -3,7 +3,7 @@ name: 写作辅助员
 description: |
   根据写作任务，从数据库提取角色、设定、剧情信息，生成辅助文件供镜像写手使用。
   在写作流程Step 1-3自动激活，按顺序输出三个辅助文件。
-version: 1.0.0
+version: 0.2.0
 author: alpha-gou
 tools:
   - file.read

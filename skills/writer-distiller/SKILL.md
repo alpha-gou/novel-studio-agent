@@ -3,7 +3,7 @@ name: writer-distiller
 description: |
   作家蒸馏器：从项目历史章节中提炼作者的写作思维模式，分离为通用思维和项目特定风格。
   触发词：「蒸馏文风」「提炼风格」「生成写手skill」「文风分析」。
-version: 6.0.0
+version: 0.2.0
 author: alpha-gou
 ---
 

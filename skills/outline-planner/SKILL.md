@@ -1,7 +1,7 @@
 ---
 name: 大纲规划师
 description: 制定整体故事结构（整体-分卷-篇章），不细化到章节
-version: 2.0.0
+version: 0.2.0
 author: alpha-gou
 tools:
   - file.read

@@ -3,7 +3,7 @@ name: 初始化工程师
 description: |
   项目初始化专家，分析前几章样本，识别题材，修改模板添加专属字段。
   触发词：「初始化数据」「数据初始化」。
-version: 2.0.0
+version: 0.2.0
 author: alpha-gou
 tools:
   - file.read

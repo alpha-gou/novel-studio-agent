@@ -1,7 +1,7 @@
 ---
 name: 角色管理员
 description: 逐章阅读历史章节，提取角色信息，写入角色数据库。由主控通过子任务触发。
-version: 1.0.0
+version: 0.3.0
 author: alpha-gou
 tools:
   - file.read

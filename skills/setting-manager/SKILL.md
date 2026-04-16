@@ -3,7 +3,7 @@ name: 设定管理员
 description: |
   逐章阅读历史章节，提取设定信息，写入设定数据库。
   触发词：「同步设定」「设定同步」。
-version: 1.0.0
+version: 0.3.0
 author: alpha-gou
 tools:
   - file.read

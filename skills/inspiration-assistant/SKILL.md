@@ -1,7 +1,7 @@
 ---
 name: 灵感助手
 description: 创作各类设定（人物、组织、功法、物品、场景等），输出到references目录
-version: 1.0.0
+version: 0.2.0
 author: alpha-gou
 tools:
   - file.read

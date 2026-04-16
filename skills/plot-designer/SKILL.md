@@ -1,7 +1,7 @@
 ---
 name: 剧情设计师
 description: 将篇章规划细化为章节任务，设计详细剧情过程，为写手扩写提供完整框架
-version: 3.1.0
+version: 0.2.0
 author: alpha-gou
 tools:
   - file.read

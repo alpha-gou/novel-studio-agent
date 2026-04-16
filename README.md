@@ -1,6 +1,14 @@
-# 网文工作室智能体 (Novel Studio Agent)
+<div align="center">
 
-中文网文创作工作室的总控系统，帮助你完成超长篇网络小说的创作。
+# 网文工作室智能体
+
+**Novel Studio Agent**
+
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
+
+中文网文创作工作室的总控系统（项目经理），帮助你完成超长篇网络小说的创作。
+
+</div>
 
 ## 这是什么？
 
