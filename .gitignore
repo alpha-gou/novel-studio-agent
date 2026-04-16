@@ -2,6 +2,7 @@ project/*
 !project/.gitkeep
 memory/*
 !memory/.gitkeep
+skills/mirror-writer
 .bak/
 .openclaw/
 .DS_Store
