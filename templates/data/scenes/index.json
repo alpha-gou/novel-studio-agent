@@ -1,0 +1,15 @@
+{
+  "syncedTo": 0,
+  "lastSync": "",
+  "totalScenes": 0,
+  
+  "scenes": [
+    {
+      "name": "场景名",
+      "file": "场景名场景.md",
+      "chapters": [1, 2, 3],
+      "usage": "使用场景描述",
+      "lastUpdate": 0
+    }
+  ]
+}

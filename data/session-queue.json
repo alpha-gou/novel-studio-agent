@@ -1,0 +1,16 @@
+{
+  "completed": {
+    "角色管理员": [
+      {
+        "sessionId": "agent:nn-studio:subagent:edcfac65-fff5-4439-bd84-79ed98260285",
+        "label": "角色管理员-第14批/共16批",
+        "completedAt": "2026-04-17T22:33:23.999497"
+      },
+      {
+        "sessionId": "agent:nn-studio:subagent:5a615fa2-1574-4252-9aba-11fee40ddd9a",
+        "label": "角色管理员-第15批/共16批",
+        "completedAt": "2026-04-17T22:40:15.169022"
+      }
+    ]
+  }
+}
