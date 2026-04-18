@@ -20,7 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const AGENTS = ['初始化工程师', '角色管理员', '设定管理员', '记忆管理员', '作家蒸馏器'];
+const AGENTS = ['初始化工程师', '角色管理员', '设定管理员', '记忆管理员', '场景管理员', '作家蒸馏器'];
 
 /**
  * 读取 STATUS.json

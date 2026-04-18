@@ -1,12 +1,22 @@
 {
   "syncedTo": 0,
-  "lastSync": null,
-  "storylines": {
-    "active": [],
-    "archived": []
+  "lastSync": "",
+  "totalEpisodes": 0,
+  
+  "chapters": {
+    "1": "章节摘要（≤50字）"
   },
-  "statistics": {
-    "伏笔": 0,
-    "已揭开伏笔": 0
+  
+  "episodeMap": {
+    "1-3": "episodes/001-篇章名.md"
+  },
+  
+  "keywordIndex": {
+    "关键词": [1, 3, 5]
+  },
+  
+  "characterIndex": {
+    "主角名": "主角，见characters/profiles/主角名.md",
+    "其他角色": [1, 2, 3]
   }
 }

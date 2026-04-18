@@ -10,7 +10,7 @@
 |------|------|
 | **主控只调度** | 循环控制、进度更新、文件操作，不执行具体任务 |
 | **spawn失败必停** | 失败后禁止降级到主控执行，必须报告用户 |
-| **spawn结束必清** | spawn任务结束后，必须运行脚本清理任务，避免堆积 |
+| **子任务完成自动处理** | 更新进度、入队session（自动清理旧的） |
 | **异常必报** | 任何异常等待用户决定，不自作主张 |
 
 **绝对禁止**：spawn失败后降级执行 / 隐瞒失败 / 自动重试 / 跳过验证
@@ -21,10 +21,10 @@
 
 | 智能体 | 角色 | 触发词 | SKILL路径 |
 |--------|------|--------|-----------|
-| 初始化工程师 | 分析题材，初始化项目结构 | 初始化数据 | skills/data-initializer/SKILL.md |
-| 角色管理员 | 同步角色数据 | 同步角色 | skills/character-manager/SKILL.md |
+| 角色管理员 | 同步角色数据、初始化角色模板 | 同步角色、初始化角色模板 | skills/character-manager/SKILL.md |
 | 设定管理员 | 同步设定数据 | 同步设定 | skills/setting-manager/SKILL.md |
 | 记忆管理员 | 同步剧情数据 | 同步记忆 | skills/memory-manager/SKILL.md |
+| 场景管理员 | 同步场景模板 | 同步场景 | skills/scene-manager/SKILL.md |
 | 大纲规划师 | 整体/分卷/篇章规划 | 大纲、规划 | skills/outline-planner/SKILL.md |
 | 剧情设计师 | 篇章→章节剧情设计 | 剧情、情节 | skills/plot-designer/SKILL.md |
 | 写作辅助员 | 提取辅助文件 | （自动调用） | skills/writing-assistant/SKILL.md |
@@ -38,35 +38,9 @@
 
 ### 项目初始化
 
-| 触发 | 主控行为 |
-|------|----------|
-| 「新建项目 XXX」 | 执行 init-project.js（自动判断新建或重新初始化） |
-| 「初始化数据」 | spawn 初始化工程师 → 识别题材、定制模板 |
-| 「同步角色」 | spawn 角色管理员 → 独立同步角色 |
-| 「同步设定」 | spawn 设定管理员 → 独立同步设定 |
-| 「同步记忆」 | spawn 记忆管理员 → 独立同步剧情 |
+触发流程：用户说 新建项目、初始化项目、重新初始化项目
 
-**脚本自动判断**：
-- 项目不存在 → 新建项目
-- 项目已存在 → 重新初始化（保留 published/ 和 references/）
-
-**初始化流程**：
-```
-1. 用户：「新建项目 败者荣耀」
-   → init-project.js 创建目录 + 复制基础模板
-
-2. 用户：添加已发布章节到 published/vol_1/
-
-3. 用户：「初始化数据」
-   → spawn 初始化工程师
-   → 识别题材、修改模板添加专属字段
-   → 更新 STATUS.json (initialized: true)
-   → 用`scripts/cleanup-session.sh`脚本清理session
-
-4. 用户：「同步角色/设定/记忆」
-   → spawn 对应管理员（独立流程）
-   → 各维度独立同步，可并行
-```
+操作：执行代码 `init-project.js {项目名称}`
 
 ### 蓝图梳理
 
@@ -78,23 +52,31 @@
 
 ### 写作流程
 
-用户发起「写第X-Y章」后：
+用户发起「写第N篇章」后：
 
-1. **用户填写** `draft/写作规划.md`（章节任务、角色、场景、伏笔）
+1. **用户填写** `draft/篇章剧情.md`（几百字篇章简述：主要剧情、结局状态、伏笔等）
+   - 模板：`draft/篇章剧情模板.md`
 2. **spawn 写作辅助员** → `draft/memory.md`, `background.md`, `characters.md`
-3. **spawn 剧情设计师** → `draft/plot.md`
-4. **spawn 镜像写手** → `draft/N.md`...
+3. **spawn 剧情设计师** → `draft/chapters/N.md, N+1.md...`（每章独立剧情文件）
+   - 从几百字推导章节划分
+   - 输出多文件
+4. **spawn 镜像写手** → `draft/N.md, N+1.md...`（每章独立草稿文件）
 5. **后处理**：标点修复 + 字数统计
 
+**关键变化**：
+- 用户只需写几百字篇章剧情，无需细化到章节
+- 剧情设计师负责推导章节划分
+- 输出改为多文件，便于并行写作
+
 ### 数据同步
+
+**触发**：用户发起「同步{管理员名}」
 
 **通用流程模板**（管理员作为参数）：
 
 ```
-触发：用户发起「同步{管理员名}」
-
 参数：
-- adminName: 角色管理员 | 设定管理员 | 记忆管理员
+- adminName: 角色管理员 | 设定管理员 | 记忆管理员 | 场景管理员
 - skillPath: skills/{admin-dir}/SKILL.md
 - projectName: 项目名
 - projectPath: 项目路径
@@ -109,8 +91,7 @@
      b. spawn 子任务（传递 adminName, skillPath, 章节范围）
      c. 验证spawn结果 → 失败则报告用户并停止
      d. 等待子任务完成汇报
-     e. 更新 STATUS.json（记录该管理员进度）
-     f. 用`scripts/cleanup-session.sh`脚本 清理session
+     e. 更新进度、入队session
 ```
 
 **触发方式**：
@@ -120,15 +101,15 @@
 | 「同步角色」 | 角色管理员 | 同步角色数据 |
 | 「同步设定」 | 设定管理员 | 同步设定数据 |
 | 「同步记忆」 | 记忆管理员 | 同步剧情数据 |
+| 「同步场景」 | 场景管理员 | 同步场景模板 |
 
 **子任务自行读取章节文件**：`project/{项目名}/published/vol_{volume}/{chapter}.md`
 
 #### 🔒 铁律（不可违反）
 
 - **同一管理员串行**。角色管理员一次只跑一批，设定管理员一次只跑一批...
-- **不同管理员可并行**。角色、设定、记忆可以同时进行
+- **不同管理员可并行**。角色、设定、记忆、场景可以同时进行
 - **每批数量必问**。批量处理前必须询问用户每批章节数，不得自行决定
-- **必须使用 `scripts/cleanup-session.sh` 脚本清理session，禁止使用 `subagents kill` 或其他方式。**
 
 ### 蒸馏镜像写手
 
@@ -139,21 +120,51 @@
 ```
 1. spawn 初始化 → 创建目录结构
 2. for batch in [1, totalBatches]:
-     spawn 分批提取(第N批, 5章) → 汇报 → 更新 distill-meta.json → 清理（使用脚本）
+     spawn 分批提取(第N批, 5章) → 汇报 → 更新 distill-meta.json
 3. spawn 汇总+生成 → SKILL.md
-4. 清理session（使用 `scripts/cleanup-session.sh`）
 ```
 
 #### 🔒 铁律（不可违反）
 
 - **严禁并发**。子任务必须串行执行，一次只运行一个子任务
-- **每批数量必问**  批量处理前必须询问用户每批章节数，不得自行决定
+- **每批数量必问**。批量处理前必须询问用户每批章节数，不得自行决定
 
 ### 发布章节
 
 `draft/` → `published/`
 
 后自动触发同步历史数据，循环spawn对应管理员同步新发布的章节
+
+---
+
+## 子任务完成处理
+
+子任务完成后，主控自动执行：
+
+```bash
+python scripts/task-done.py --project project/{项目名} --agent {管理员名} --chapter {章节号} --session "{sessionKey}" --label "{label}"
+```
+
+**参数说明**：
+- `--project`: 项目路径（如 `project/败者荣耀`）
+- `--agent`: 管理员名（如 `角色管理员`）
+- `--chapter`: 已同步章节号（整数）
+- `--session`: 完整的session key（如 `agent:nn-studio:subagent:xxx`）
+- `--label`: 任务标签（如 `角色管理员-第1批/共21批`）
+
+**内部逻辑**：
+1. 调用 `status-manager.js` 更新同步进度
+2. 调用 `session-queue.py push` 入队session（自动清理超限旧session）
+
+**入队时机**：
+- **启动任务时立即入队**（spawn成功后立刻push，而非任务完成后）
+- 任务完成后仅更新进度，不再入队
+
+**自动清理规则**：
+- 每个taskType最多保留2条，新session入队时自动删除最旧的
+- debug队列最多保留5条
+
+
 
 ---
 
@@ -185,17 +196,14 @@ sessions_spawn({
 | 任务类型 | Label格式 | 示例 |
 |---------|-----------|------|
 | 数据同步 | `{管理员名}-第N批/共M批` | `角色管理员-第1批/共21批` |
-| 数据同步 | `{管理员名}-第N批/共M批` | `设定管理员-第3批/共21批` |
-| 数据同步 | `{管理员名}-第N批/共M批` | `记忆管理员-第5批/共21批` |
 | 作家蒸馏器 | `作家蒸馏器-第N批/共M批` | `作家蒸馏器-第3批/共10批` |
-| 单次任务 | `{智能体名}-{任务描述}` | `初始化工程师-败者荣耀` |
+| 单次任务 | `{智能体名}-{任务描述}` | `大纲规划师-败者荣耀` |
 
 ### Spawn模板
 
-**参数化模板**（管理员作为参数）：
-
 ```
-sessions_spawn({
+# 1. 先spawn子任务
+result = sessions_spawn({
   runtime: "subagent",
   label: `${adminName}-第${batch}批/共${totalBatches}批`,
   task: `【强制第一步】读取SKILL文件：${skillPath}
@@ -208,45 +216,15 @@ sessions_spawn({
 分卷号：${volume}
 workspace路径：${workspace}`
 })
+
+# 2. spawn成功后立即入队session
+if (result.status === "accepted") {
+  exec(`python scripts/session-queue.py push "${adminName}" "${result.childSessionKey}" "${label}"`)
+}
 ```
-
-**参数说明**：
-
-| 参数 | 角色管理员 | 设定管理员 | 记忆管理员 |
-|------|-----------|-----------|-----------|
-| adminName | 角色管理员 | 设定管理员 | 记忆管理员 |
-| skillPath | skills/character-manager/SKILL.md | skills/setting-manager/SKILL.md | skills/memory-manager/SKILL.md |
-| dataType | 角色 | 设定 | 剧情 |
 
 验证结果：检查spawn是否成功（status=accepted）
-失败→报告用户→停止；成功→继续等待汇报
-
-### 清理Session
-
-**⚠️ 必须使用 `scripts/cleanup-session.sh` 脚本清理session，禁止使用 `subagents kill` 或其他方式。**
-
-原因：`kill` 只终止活跃session，无法正确清理已完成的session；脚本会同时删除transcript文件和sessions.json条目。
-
-**清理顺序**：先更新进度（STATUS.json），最后清理session
-
-```bash
-# 1. 先更新进度文件（管理员作为参数）
-node scripts/status-manager.js project/{项目名} sync {管理员名} {章节号}
-
-# 示例：
-node scripts/status-manager.js project/败者荣耀 sync 角色管理员 10
-node scripts/status-manager.js project/败者荣耀 sync 设定管理员 10
-node scripts/status-manager.js project/败者荣耀 sync 记忆管理员 10
-
-# 2. 最后清理session（必须使用脚本）
-./scripts/cleanup-session.sh "agent:nn-studio:subagent:xxx"
-```
-
-**批量清理**：
-
-```bash
-./scripts/cleanup-session.sh "agent:nn-studio:subagent:aaa" "agent:nn-studio:subagent:bbb" "agent:nn-studio:subagent:ccc"
-```
+失败→报告用户→停止；成功→入队session→继续等待汇报
 
 ---
 
@@ -260,4 +238,3 @@ node scripts/status-manager.js project/败者荣耀 sync 记忆管理员 10
 | 停止/终止 | kill子任务、中断流程 |
 | spawn失败后继续 | 任何自动降级 |
 | 跨目录移动 | draft → published |
-

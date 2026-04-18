@@ -6,6 +6,8 @@
 |------|------|------|
 | 项目初始化 | `scripts/init-project.js` | 创建新项目结构 |
 | 状态管理 | `scripts/status-manager.js` | 读取/更新 STATUS.json |
+| Session队列 | `scripts/session-queue.py` | 管理session队列，自动清理超限旧session |
+| 子任务完成 | `scripts/task-done.py` | 包装脚本：更新进度+入队session |
 | 发布流程 | `scripts/publish-flow.js` | 移动草稿到发布目录 |
 | 字数统计 | `scripts/word-count.js` | 统计章节字数 |
 | Session清理 | `scripts/cleanup-session.sh` | 清理子任务Session |
